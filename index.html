@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HORIZON | Beyond Earth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;500;600;800&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    
+    <style>
+        :root { --accent: #60a5fa; }
+        body { background: #020203; color: #fff; font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
+        .syncopate { font-family: 'Syncopate', sans-serif; }
+
+        .stars-bg {
+            position: fixed; inset: 0; z-index: -1;
+            background: radial-gradient(circle at 50% 30%, rgba(96, 165, 250, 0.18) 0%, transparent 70%);
+        }
+        .stars-bg::before {
+            content: ""; position: absolute; inset: 0;
+            box-shadow: 5vw 15vh 1px #fff, 25vw 45vh 1px #fff, 65vw 20vh 2px #fff, 80vw 70vh 1px #fff, 40vw 85vh 1px #fff;
+            opacity: 0.75;
+            animation: twinkle 12s infinite alternate;
+        }
+
+        @keyframes twinkle { from { opacity: 0.5; } to { opacity: 0.95; } }
+
+        .planet-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .planet-card:hover {
+            transform: translateY(-25px) scale(1.03);
+            border-color: var(--accent);
+            box-shadow: 0 40px 80px -20px rgba(96, 165, 250, 0.3);
+        }
+
+        .reveal { opacity: 0; transform: translateY(60px); transition: all 1.1s cubic-bezier(0.25, 0.1, 0.25, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .nav-link { position: relative; }
+        .nav-link:after {
+            content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0;
+            background: var(--accent); transition: width 0.4s ease;
+        }
+        .nav-link:hover:after, .nav-link.active:after { width: 100%; }
+    </style>
+</head>
+<body>
+
+    <div class="stars-bg"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 w-full z-50 bg-black/90 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="syncopate text-2xl tracking-[3px]">HORIZON</div>
+            
+            <div id="desktop-menu" class="hidden md:flex items-center gap-10 text-sm uppercase tracking-widest">
+                <a href="#destinations" class="nav-link text-zinc-400 hover:text-white">Destinations</a>
+                <a href="#fleet" class="nav-link text-zinc-400 hover:text-white">Fleet</a>
+                <a href="#experience" class="nav-link text-zinc-400 hover:text-white">Experience</a>
+                <a href="#why" class="nav-link text-zinc-400 hover:text-white">Why Us</a>
+            </div>
+
+            <button onclick="openBookingModal()" 
+                    class="hidden md:block px-8 py-3.5 border border-white/30 hover:border-white text-xs tracking-widest rounded-full transition hover:bg-white hover:text-black">
+                BOOK FLIGHT
+            </button>
+
+            <button id="mobile-menu-btn" class="md:hidden text-3xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black/95 border-t border-white/10 py-6">
+            <div class="flex flex-col items-center gap-6 text-lg">
+                <a href="#destinations" class="mobile-link">Destinations</a>
+                <a href="#fleet" class="mobile-link">Fleet</a>
+                <a href="#experience" class="mobile-link">Experience</a>
+                <a href="#why" class="mobile-link">Why Horizon</a>
+                <button onclick="openBookingModal()" class="mt-4 px-10 py-4 bg-white text-black rounded-full">Book Flight</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="min-h-screen flex items-center justify-center text-center relative px-6 pt-20">
+        <div class="reveal active max-w-5xl mx-auto">
+            <span class="inline-block px-6 py-2.5 bg-blue-500/10 border border-blue-400/30 rounded-full text-xs tracking-[2px] mb-6">MARS COLONY 2027</span>
+            
+            <h1 class="syncopate text-6xl md:text-8xl lg:text-[110px] leading-none tracking-tighter mb-6">
+                MARS <span class="text-transparent" style="-webkit-text-stroke: 2px rgba(147,197,253,0.5)">2027</span>
+            </h1>
+            
+            <p class="text-xl text-zinc-400 max-w-2xl mx-auto mb-12">
+                Be one of the first civilians to live on another planet.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-5 justify-center">
+                <a href="#destinations" class="px-12 py-5 bg-white text-black font-semibold rounded-2xl hover:scale-105 transition text-lg">Explore Destinations</a>
+                <button onclick="openBookingModal()" class="px-12 py-5 border border-white/40 rounded-2xl hover:bg-white/10 transition text-lg">Reserve Your Seat</button>
+            </div>
+        </div>
+
+        <!-- Countdown -->
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 text-center">
+            <p class="text-xs tracking-widest text-zinc-500 mb-2">LAUNCH WINDOW OPENS IN</p>
+            <div id="countdown" class="flex gap-6 text-2xl font-mono"></div>
+        </div>
+    </section>
+
+    <!-- Destinations -->
+    <section id="destinations" class="py-28 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <h2 class="syncopate text-5xl md:text-6xl tracking-tight">Destinations</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-12">
+            <!-- Mars -->
+            <div class="planet-card p-10 rounded-3xl reveal">
+                <div class="h-96 rounded-3xl overflow-hidden mb-8 relative">
+                    <img src="https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover hover:scale-110 transition-all duration-700" alt="Mars">
+                    <div class="absolute top-6 left-6 bg-orange-600 px-5 py-2 rounded-full text-sm">7 MONTHS</div>
+                </div>
+                <h3 class="syncopate text-3xl mb-3">ARES STATION — MARS</h3>
+                <p class="text-zinc-400">Luxury habitat on the Red Planet with full communication and scientific opportunities.</p>
+                <div class="mt-10 flex justify-between items-end">
+                    <div><span class="text-xs text-zinc-500">FROM</span><span class="text-4xl font-bold block">$250,000</span></div>
+                    <button onclick="openBookingModal()" class="bg-orange-600 hover:bg-orange-500 px-10 py-4 rounded-2xl">Book Now</button>
+                </div>
+            </div>
+
+            <!-- Moon -->
+            <div class="planet-card p-10 rounded-3xl reveal" style="animation-delay: 200ms">
+                <div class="h-96 rounded-3xl overflow-hidden mb-8 relative">
+                    <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover hover:scale-110 transition-all duration-700" alt="Moon">
+                    <div class="absolute top-6 left-6 bg-blue-600 px-5 py-2 rounded-full text-sm">3 DAYS</div>
+                </div>
+                <h3 class="syncopate text-3xl mb-3">LUNAR GATEWAY</h3>
+                <p class="text-zinc-400">Premium short journey with breathtaking Earthrise views from the Moon.</p>
+                <div class="mt-10 flex justify-between items-end">
+                    <div><span class="text-xs text-zinc-500">FROM</span><span class="text-4xl font-bold block">$85,000</span></div>
+                    <button onclick="openBookingModal()" class="bg-blue-600 hover:bg-blue-500 px-10 py-4 rounded-2xl">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fleet -->
+    <section id="fleet" class="py-28 bg-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="syncopate text-5xl tracking-tight">Our Fleet</h2>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="planet-card p-8 text-center reveal">
+                    <h4 class="text-2xl font-semibold mb-2">ORION X</h4>
+                    <p class="text-zinc-400">Luxury lunar transport</p>
+                </div>
+                <div class="planet-card p-8 text-center reveal" style="animation-delay:150ms">
+                    <h4 class="text-2xl font-semibold mb-2">HERCULES HEAVY</h4>
+                    <p class="text-zinc-400">Mars transfer vehicle</p>
+                </div>
+                <div class="planet-card p-8 text-center reveal" style="animation-delay:300ms">
+                    <h4 class="text-2xl font-semibold mb-2">NEBULA CRUISER</h4>
+                    <p class="text-zinc-400">Next-gen interplanetary ship</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Horizon -->
+    <section id="why" class="py-28 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16 reveal">
+            <h2 class="syncopate text-5xl tracking-tight">Why Horizon?</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-10">
+            <div class="text-center reveal">
+                <i class="fa-solid fa-shield-halved text-5xl text-blue-400 mb-6"></i>
+                <h4 class="text-xl font-semibold mb-3">Maximum Safety</h4>
+                <p class="text-zinc-400">NASA certified technology with redundant life support systems.</p>
+            </div>
+            <div class="text-center reveal" style="animation-delay:150ms">
+                <i class="fa-solid fa-bed text-5xl text-blue-400 mb-6"></i>
+                <h4 class="text-xl font-semibold mb-3">Luxury Experience</h4>
+                <p class="text-zinc-400">Private sleep pods, gourmet space food & 360° observation decks.</p>
+            </div>
+            <div class="text-center reveal" style="animation-delay:300ms">
+                <i class="fa-solid fa-users text-5xl text-blue-400 mb-6"></i>
+                <h4 class="text-xl font-semibold mb-3">Pioneer Community</h4>
+                <p class="text-zinc-400">Join the first generation of multi-planetary humans.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="experience" class="py-28 bg-white/5">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="syncopate text-5xl mb-16 reveal">What Our Pioneers Say</h2>
+            <div id="testimonial" class="reveal text-xl italic text-zinc-300 min-h-[120px]">
+                "The most incredible journey of my life. Seeing Earth from space changed me forever."
+            </div>
+            <p class="mt-8 text-sm text-zinc-500">- Dr. Elena Voss, Lunar Gateway Passenger</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-white/10 py-20">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="syncopate text-5xl tracking-widest opacity-20 mb-8">HORIZON</div>
+            <p class="text-zinc-500">Interstellar Travel Company • Dhaka, Bangladesh</p>
+            <p class="text-xs text-zinc-700 mt-12">© 2026 Horizon Interstellar. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xl z-[100] flex items-center justify-center">
+        <div class="bg-zinc-900 border border-white/20 rounded-3xl max-w-md w-full mx-4 p-10">
+            <h3 class="syncopate text-3xl mb-8 text-center">Book Your Journey</h3>
+            <div class="space-y-6">
+                <input type="text" placeholder="Full Name" class="w-full bg-transparent border border-white/30 rounded-2xl px-6 py-4">
+                <input type="email" placeholder="Email Address" class="w-full bg-transparent border border-white/30 rounded-2xl px-6 py-4">
+                <select class="w-full bg-transparent border border-white/30 rounded-2xl px-6 py-4">
+                    <option>Ares Station - Mars ($250,000)</option>
+                    <option>Lunar Gateway ($85,000)</option>
+                </select>
+                <button onclick="submitBooking()" class="w-full py-5 bg-white text-black rounded-2xl font-semibold">Confirm Reservation</button>
+                <button onclick="closeModal()" class="w-full py-5 border border-white/30 rounded-2xl">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind + Animations
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight * 0.85) {
+                    el.classList.add('active');
+                }
+            });
+        });
+
+        // Mobile Menu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileBtn.innerHTML = mobileMenu.classList.contains('hidden') 
+                ? '<i class="fa-solid fa-bars"></i>' 
+                : '<i class="fa-solid fa-xmark"></i>';
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                if (!mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Countdown Timer
+        function countdown() {
+            const launchDate = new Date("2027-06-01").getTime();
+            const now = new Date().getTime();
+            const distance = launchDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            document.getElementById("countdown").innerHTML = `
+                <div>${days}<span class="text-xs block">DAYS</span></div>
+            `;
+        }
+        setInterval(countdown, 86400000);
+        countdown();
+
+        // Booking Modal
+        function openBookingModal() {
+            document.getElementById('booking-modal').classList.remove('hidden');
+            document.getElementById('booking-modal').classList.add('flex');
+        }
+        function closeModal() {
+            document.getElementById('booking-modal').classList.add('hidden');
+            document.getElementById('booking-modal').classList.remove('flex');
+        }
+        function submitBooking() {
+            alert("🎉 Reservation request received! Our team will contact you soon.");
+            closeModal();
+        }
+
+        // Testimonial (simple cycling)
+        const testimonials = [
+            "The most incredible journey of my life. Seeing Earth from space changed me forever.",
+            "Zero gravity dining was unreal. Best experience money can buy.",
+            "I felt like a true pioneer. Mars is calling us."
+        ];
+        let index = 0;
+        setInterval(() => {
+            index = (index + 1) % testimonials.length;
+            document.getElementById('testimonial').textContent = `"${testimonials[index]}"`;
+        }, 5000);
+    </script>
+</body>
+</html>
